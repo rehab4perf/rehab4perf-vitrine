@@ -93,29 +93,52 @@
   <div class="points"><div class="point reveal"><h3>Vos données restent en Europe</h3><p>La base est hébergée à Francfort, en Allemagne. Les communications passent en HTTPS, chiffrées de bout en bout.</p></div><div class="point reveal"><h3>Aucune intelligence artificielle</h3><p>Aucun système d'IA ne traite les dossiers de vos patients. Ni pour nous, ni pour un tiers, ni pour entraîner quoi que ce soit.</p></div><div class="point reveal"><h3>Le cloisonnement est en base</h3><p>Ce n'est pas l'écran qui filtre : la base refuse elle-même les lignes qui ne sont pas les vôtres. Un praticien ne voit que ses patients.</p></div><div class="point reveal"><h3>Le lien du patient est révocable</h3><p>Chaque patient a son jeton. Vous le sécurisez, le renouvelez ou le révoquez, patient par patient, sans toucher aux autres.</p></div><div class="point reveal"><h3>Le partage est à trois clés</h3><p>Un confrère n'ouvre un dossier que si vous l'invitez, qu'il accepte, et que le patient donne son accord. Chaque lecture part au journal.</p></div><div class="point reveal"><h3>Aucun autre tiers</h3><p>En dehors de l'hébergeur de la base, personne ne reçoit les données de vos patients. Ni régie publicitaire, ni mesure d'audience.</p></div></div>
 </div></section><section class="sec sur-blanc" id="tarifs"><div class="wrap">
   <div class="tete-centre reveal"><span class="eyebrow">Tarifs</span><h2 class="t-grand">Un mode, un tarif</h2><p class="chapo">Le dossier, lui, passe de l'un à l'autre avec l'accord du patient.</p></div>
-  <div class="prix-grille"><div class="prix reveal">
+  <div class="prix-bascule reveal" role="group" aria-label="Période de facturation">
+    <button type="button" data-periode="mois" class="actif" aria-pressed="true">Mensuel</button>
+    <button type="button" data-periode="an" aria-pressed="false">Annuel <span class="prix-remise">−17 %</span></button>
+  </div>
+  <div class="prix-grille" data-periode="mois"><div class="prix reveal">
     
     <div class="prix-nom">Découverte</div>
-    <div class="prix-montant">0 € <span>/ mois</span></div>
     <div class="prix-sous">Pour essayer sans engagement</div>
+    <div class="prix-p" data-p="mois">
+      <div class="prix-montant"><strong>0 €</strong><span>/mois</span></div>
+      <div class="prix-eco prix-eco-vide" aria-hidden="true"></div>
+    </div><div class="prix-p" data-p="an">
+      <div class="prix-montant"><strong>0 €</strong><span>/mois</span></div>
+      <div class="prix-eco prix-eco-vide" aria-hidden="true"></div>
+    </div>
+    <a href="https://app.rehab4perf.com/auth.html" class="btn btn-ligne" data-href-mois="https://app.rehab4perf.com/auth.html" data-href-an="https://app.rehab4perf.com/auth.html">Créer mon compte</a>
     <ul class="preuves"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Accès complet, limité dans le temps</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Bilans, programmes et compte-rendu</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Aucune carte bancaire</span></li></ul>
-    <a href="https://app.rehab4perf.com/auth.html" class="btn btn-ligne">Commencer gratuitement</a>
   </div><div class="prix reveal">
     
     <div class="prix-nom">Performance</div>
-    <div class="prix-montant">29 € <span>/ mois</span></div>
     <div class="prix-sous">Le mode préparateur physique</div>
+    <div class="prix-p" data-p="mois">
+      <div class="prix-montant"><strong>29 €</strong><span>/mois</span></div>
+      <div class="prix-eco prix-eco-vide" aria-hidden="true"></div>
+    </div><div class="prix-p" data-p="an">
+      <div class="prix-montant"><s>29 €</s><strong>24 €</strong><span>/mois</span></div>
+      <div class="prix-eco">Deux mois offerts — 58 € par an</div>
+    </div>
+    <a href="https://buy.stripe.com/3cI8wOfAxcggc7L3laaEE02" class="btn btn-ligne" data-href-mois="https://buy.stripe.com/3cI8wOfAxcggc7L3laaEE02">Choisir Performance</a>
     <ul class="preuves"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Athlètes illimités</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Programmes, cycles et protocoles</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Charge, ACWR et corps 3D</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Espace athlète et sorties connectées</span></li></ul>
-    <a href="https://buy.stripe.com/3cI8wOfAxcggc7L3laaEE02" class="btn btn-ligne">Choisir Performance</a>
   </div><div class="prix phare reveal">
-    <span class="prix-badge">Kinésithérapeutes</span>
+    <span class="prix-badge">Le plus choisi</span>
     <div class="prix-nom">Clinique</div>
-    <div class="prix-montant">49 € <span>/ mois</span></div>
     <div class="prix-sous">Le mode kiné, dossier clinique compris</div>
+    <div class="prix-p" data-p="mois">
+      <div class="prix-montant"><strong>49 €</strong><span>/mois</span></div>
+      <div class="prix-eco prix-eco-vide" aria-hidden="true"></div>
+    </div><div class="prix-p" data-p="an">
+      <div class="prix-montant"><s>49 €</s><strong>41 €</strong><span>/mois</span></div>
+      <div class="prix-eco">Deux mois offerts — 98 € par an</div>
+    </div>
+    <a href="https://buy.stripe.com/3cIfZg0FDeoo4Fjg7WaEE01" class="btn btn-plein" data-href-mois="https://buy.stripe.com/3cIfZg0FDeoo4Fjg7WaEE01">Choisir Clinique</a>
     <ul class="preuves"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tout le mode préparateur</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Bilans cliniques par région</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Compte-rendu médecin</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Questionnaires et batteries validées</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Partage du dossier à un préparateur</span></li></ul>
-    <a href="https://buy.stripe.com/3cIfZg0FDeoo4Fjg7WaEE01" class="btn btn-plein">Choisir Clinique</a>
   </div></div>
-  <p class="legende reveal" style="text-align:center;margin-top:22px">Tarifs par place. Le cabinet bénéficie d'un tarif dégressif à partir de deux places.</p>
+  <ul class="prix-rassure reveal"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Paiement sécurisé par Stripe</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mensuel résiliable à tout moment</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/></svg>Données hébergées en Europe</li></ul>
+  <p class="legende reveal" style="text-align:center;margin-top:18px">Tarifs par place, hors taxes. Le cabinet bénéficie d'un tarif dégressif à partir de deux places.</p>
 </div></section><section class="final sur-blanc"><div class="wrap-etroit">
   <h2 class="t-grand">Votre prochain bilan peut être le premier</h2>
   <p class="chapo">Créez votre compte gratuitement, sans carte bancaire, et testez sur un dossier réel dès aujourd'hui.</p>
@@ -165,6 +188,30 @@
       b.addEventListener('click', function () { montrer(i); });
       b.addEventListener('animationend', function (e) {
         if (e.animationName === 'diapoDefile') { montrer((i + 1) % choix.length); }
+      });
+    });
+  }
+
+  /* Tarifs : la bascule mensuel / annuel. Les deux prix sont dans la page ;
+     sans ce script, le mensuel reste affiché et les liens sont les siens. */
+  var bascule = document.querySelectorAll('.prix-bascule button');
+  var grille = document.querySelector('.prix-grille');
+  if (bascule.length && grille) {
+    bascule.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = b.getAttribute('data-periode');
+        grille.setAttribute('data-periode', p);
+        bascule.forEach(function (x) {
+          var a = x === b;
+          x.classList.toggle('actif', a);
+          x.setAttribute('aria-pressed', a ? 'true' : 'false');
+        });
+        /* Un prix sans lien de paiement pour cette période garde le sien :
+           mieux vaut un mensuel honnête qu'un bouton qui ne mène nulle part. */
+        grille.querySelectorAll('.btn[data-href-mois]').forEach(function (a) {
+          var h = a.getAttribute('data-href-' + p) || a.getAttribute('data-href-mois');
+          a.setAttribute('href', h);
+        });
       });
     });
   }

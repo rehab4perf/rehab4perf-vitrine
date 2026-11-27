@@ -446,18 +446,38 @@ const ACCUEIL = {
   tarifs: {
     h2: 'Un mode, un tarif',
     chapo: 'Le dossier, lui, passe de l\'un à l\'autre avec l\'accord du patient.',
+    /* La bascule : l'annuel se paie 10 mois pour 12 (grille décidée le 2026-10-24).
+       `moisAn` est le prix MENSUEL équivalent quand on paie à l'année, `eco` les
+       deux mois offerts. Un prix affiché sans lien de paiement actif est une
+       promesse en l'air : `href` doit pointer sur un lien Stripe VIVANT. */
+    bascule: { mois: 'Mensuel', an: 'Annuel', remise: '−17 %' },
     offres: [
-      { nom: 'Découverte', prix: '0 €', periode: '/ mois', sous: 'Pour essayer sans engagement',
+      { nom: 'Découverte', sous: 'Pour essayer sans engagement',
+        mois: { prix: '0 €' }, an: { prix: '0 €' },
         items: ['Accès complet, limité dans le temps', 'Bilans, programmes et compte-rendu', 'Aucune carte bancaire'],
-        cta: { libelle: 'Commencer gratuitement', href: APP, style: 'ligne' } },
-      { nom: 'Performance', prix: '29 €', periode: '/ mois', sous: 'Le mode préparateur physique',
+        cta: { libelle: 'Créer mon compte', style: 'ligne', mois: APP, an: APP } },
+      { nom: 'Performance', sous: 'Le mode préparateur physique',
+        mois: { prix: '29 €' },
+        an: { prix: '24 €', barre: '29 €', eco: 'Deux mois offerts — 58 € par an' },
         items: ['Athlètes illimités', 'Programmes, cycles et protocoles', 'Charge, ACWR et corps 3D', 'Espace athlète et sorties connectées'],
-        cta: { libelle: 'Choisir Performance', href: 'https://buy.stripe.com/3cI8wOfAxcggc7L3laaEE02', style: 'ligne' } },
-      { nom: 'Clinique', prix: '49 €', periode: '/ mois', sous: 'Le mode kiné, dossier clinique compris', phare: 'Kinésithérapeutes',
+        cta: { libelle: 'Choisir Performance', style: 'ligne',
+               mois: 'https://buy.stripe.com/3cI8wOfAxcggc7L3laaEE02', an: null } },
+      { nom: 'Clinique', sous: 'Le mode kiné, dossier clinique compris', phare: 'Le plus choisi',
+        mois: { prix: '49 €' },
+        an: { prix: '41 €', barre: '49 €', eco: 'Deux mois offerts — 98 € par an' },
         items: ['Tout le mode préparateur', 'Bilans cliniques par région', 'Compte-rendu médecin', 'Questionnaires et batteries validées', 'Partage du dossier à un préparateur'],
-        cta: { libelle: 'Choisir Clinique', href: 'https://buy.stripe.com/3cIfZg0FDeoo4Fjg7WaEE01', style: 'plein' } }
+        cta: { libelle: 'Choisir Clinique', style: 'plein',
+               mois: 'https://buy.stripe.com/3cIfZg0FDeoo4Fjg7WaEE01', an: null } }
     ],
-    note: 'Tarifs par place. Le cabinet bénéficie d\'un tarif dégressif à partir de deux places.'
+    /* Rien ici qui ne soit vérifiable : pas de note moyenne, pas de nombre de
+       clients, pas de garantie de remboursement — aucune de ces trois choses
+       n'existe. Un bandeau de réassurance inventé se retourne au premier litige. */
+    rassure: [
+      { icone: 'cadenas', t: 'Paiement sécurisé par Stripe' },
+      { icone: 'coche', t: 'Mensuel résiliable à tout moment' },
+      { icone: 'bouclier', t: 'Données hébergées en Europe' }
+    ],
+    note: 'Tarifs par place, hors taxes. Le cabinet bénéficie d\'un tarif dégressif à partir de deux places.'
   }
 };
 

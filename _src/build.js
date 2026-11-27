@@ -98,6 +98,30 @@ const SCRIPT = `<script>
     });
   }
 
+  /* Tarifs : la bascule mensuel / annuel. Les deux prix sont dans la page ;
+     sans ce script, le mensuel reste affiché et les liens sont les siens. */
+  var bascule = document.querySelectorAll('.prix-bascule button');
+  var grille = document.querySelector('.prix-grille');
+  if (bascule.length && grille) {
+    bascule.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = b.getAttribute('data-periode');
+        grille.setAttribute('data-periode', p);
+        bascule.forEach(function (x) {
+          var a = x === b;
+          x.classList.toggle('actif', a);
+          x.setAttribute('aria-pressed', a ? 'true' : 'false');
+        });
+        /* Un prix sans lien de paiement pour cette période garde le sien :
+           mieux vaut un mensuel honnête qu'un bouton qui ne mène nulle part. */
+        grille.querySelectorAll('.btn[data-href-mois]').forEach(function (a) {
+          var h = a.getAttribute('data-href-' + p) || a.getAttribute('data-href-mois');
+          a.setAttribute('href', h);
+        });
+      });
+    });
+  }
+
   /* Le rail d'onglets amène l'onglet courant dans le champ au chargement. */
   var cour = document.querySelector('.rail a[aria-current="page"]');
   if (cour && cour.scrollIntoView) {
@@ -244,17 +268,37 @@ const tels = `<section class="sec"><div class="wrap">
   <div class="reveal" style="margin-top:34px"><a href="athlete.html" class="lien-fleche">Tout l'espace athlète ${FLECHE}</a></div>
 </div></section>`;
 
+const ICO_RASSURE = {
+  cadenas: '<path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  coche: '<path d="M20 6 9 17l-5-5"/>',
+  bouclier: '<path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/>'
+};
+/* Le prix d'une p\u00e9riode. Les deux p\u00e9riodes sont dans la page : la bascule
+   n'en montre qu'une, et sans JavaScript c'est le mensuel qui reste. */
+function prixBloc(o, cle) {
+  const v = o[cle];
+  return `<div class="prix-p" data-p="${cle}">
+      <div class="prix-montant">${v.barre ? `<s>${v.barre}</s>` : ''}<strong>${v.prix}</strong><span>/mois</span></div>
+      ${v.eco ? `<div class="prix-eco">${v.eco}</div>` : '<div class="prix-eco prix-eco-vide" aria-hidden="true"></div>'}
+    </div>`;
+}
+const T = ACCUEIL.tarifs;
 const tarifs = `<section class="sec sur-blanc" id="tarifs"><div class="wrap">
-  <div class="tete-centre reveal"><span class="eyebrow">Tarifs</span><h2 class="t-grand">${A.tarifs.h2}</h2><p class="chapo">${A.tarifs.chapo}</p></div>
-  <div class="prix-grille">${A.tarifs.offres.map(o => `<div class="prix${o.phare ? ' phare' : ''} reveal">
+  <div class="tete-centre reveal"><span class="eyebrow">Tarifs</span><h2 class="t-grand">${T.h2}</h2><p class="chapo">${T.chapo}</p></div>
+  <div class="prix-bascule reveal" role="group" aria-label="P\u00e9riode de facturation">
+    <button type="button" data-periode="mois" class="actif" aria-pressed="true">${T.bascule.mois}</button>
+    <button type="button" data-periode="an" aria-pressed="false">${T.bascule.an} <span class="prix-remise">${T.bascule.remise}</span></button>
+  </div>
+  <div class="prix-grille" data-periode="mois">${T.offres.map(o => `<div class="prix${o.phare ? ' phare' : ''} reveal">
     ${o.phare ? `<span class="prix-badge">${o.phare}</span>` : ''}
     <div class="prix-nom">${o.nom}</div>
-    <div class="prix-montant">${o.prix} <span>${o.periode}</span></div>
     <div class="prix-sous">${o.sous}</div>
+    ${prixBloc(o, 'mois')}${prixBloc(o, 'an')}
+    <a href="${o.cta.mois}" class="btn btn-${o.cta.style}" data-href-mois="${o.cta.mois}"${o.cta.an ? ` data-href-an="${o.cta.an}"` : ''}>${o.cta.libelle}</a>
     ${preuves(o.items)}
-    <a href="${o.cta.href}" class="btn btn-${o.cta.style}">${o.cta.libelle}</a>
   </div>`).join('')}</div>
-  <p class="legende reveal" style="text-align:center;margin-top:22px">${A.tarifs.note}</p>
+  <ul class="prix-rassure reveal">${T.rassure.map(r => `<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO_RASSURE[r.icone]}</svg>${r.t}</li>`).join('')}</ul>
+  <p class="legende reveal" style="text-align:center;margin-top:18px">${T.note}</p>
 </div></section>`;
 
 const accueil = `<header class="hero"><div class="hero-fond"><div class="halo halo-1"></div><div class="halo halo-2"></div><div class="halo halo-3"></div></div>
