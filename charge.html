@@ -27,7 +27,7 @@
     </div>
   </div>
 </nav>
-<div class="rail"><div class="wrap rail-in"><a href="bilan.html">Bilan clinique</a><a href="compte-rendu.html">Compte-rendu</a><a href="programme.html">Programme</a><a href="suivi.html">Suivi</a><a href="charge.html" aria-current="page">Charge et course</a><a href="athlete.html">Espace athlète</a><a href="cabinet.html">Cabinet</a></div></div>
+<div class="rail"><div class="wrap rail-in"><a href="bilan.html">Bilan clinique</a><a href="compte-rendu.html">Compte-rendu</a><a href="programme.html">Programme</a><a href="suivi.html">Suivi</a><a href="charge.html" aria-current="page">Charge et course</a><a href="athlete.html">Espace athlète</a><a href="patients.html">Patients</a><a href="cabinet.html">Cabinet</a></div></div>
 <header class="hero"><div class="hero-fond"><div class="halo halo-1"></div><div class="halo halo-2"></div><div class="halo halo-3"></div></div>
   <div class="wrap">
     <span class="eyebrow">La charge d'entraînement</span>
@@ -63,7 +63,7 @@
         <p class="pied-mot">Le dossier du sportif, du bilan clinique au retour de terrain. Conçu par un kinésithérapeute.</p>
       </div>
       <div><h5>Le produit</h5><a href="bilan.html">Bilan clinique</a><a href="compte-rendu.html">Compte-rendu</a><a href="programme.html">Programme</a><a href="suivi.html">Suivi</a></div>
-      <div><h5>Aussi</h5><a href="charge.html">Charge et course</a><a href="athlete.html">Espace athlète</a><a href="cabinet.html">Cabinet</a><a href="index.html#tarifs">Tarifs</a></div>
+      <div><h5>Aussi</h5><a href="charge.html">Charge et course</a><a href="athlete.html">Espace athlète</a><a href="patients.html">Patients</a><a href="cabinet.html">Cabinet</a><a href="index.html#tarifs">Tarifs</a></div>
       <div><h5>Légal</h5><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:contact@rehab4perf.com">contact@rehab4perf.com</a></div>
     </div>
     <div class="pied-bas"><span>© 2026 Rehab4Perf. Tous droits réservés.</span><span>Fait avec soin en France</span></div>
@@ -99,6 +99,30 @@
       b.addEventListener('click', function () { montrer(i); });
       b.addEventListener('animationend', function (e) {
         if (e.animationName === 'diapoDefile') { montrer((i + 1) % choix.length); }
+      });
+    });
+  }
+
+  /* Tarifs : la bascule mensuel / annuel. Les deux prix sont dans la page ;
+     sans ce script, le mensuel reste affiché et les liens sont les siens. */
+  var bascule = document.querySelectorAll('.prix-bascule button');
+  var grille = document.querySelector('.prix-grille');
+  if (bascule.length && grille) {
+    bascule.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = b.getAttribute('data-periode');
+        grille.setAttribute('data-periode', p);
+        bascule.forEach(function (x) {
+          var a = x === b;
+          x.classList.toggle('actif', a);
+          x.setAttribute('aria-pressed', a ? 'true' : 'false');
+        });
+        /* Un prix sans lien de paiement pour cette période garde le sien :
+           mieux vaut un mensuel honnête qu'un bouton qui ne mène nulle part. */
+        grille.querySelectorAll('.btn[data-href-mois]').forEach(function (a) {
+          var h = a.getAttribute('data-href-' + p) || a.getAttribute('data-href-mois');
+          a.setAttribute('href', h);
+        });
       });
     });
   }

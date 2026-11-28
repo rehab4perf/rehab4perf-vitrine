@@ -3,14 +3,14 @@
    `node _src/build.js`. On n'édite jamais le HTML produit : il serait écrasé.
 
    Le contenu suit le centre d'aide de l'application (js/aide-content.js) :
-   15 domaines, une centaine d'articles, regroupés ici en sept thèmes.
+   15 domaines, une centaine d'articles, regroupés ici en huit thèmes.
    Règles de la maison : aucun tiret cadratin, aucun emoji.
    ═══════════════════════════════════════════════════════════════════════════ */
 'use strict';
 
 const APP = 'https://app.rehab4perf.com/auth.html';
 
-/* Les sept thèmes : l'ordre fait le rail d'onglets et le pied de page. */
+/* Les huit thèmes : l'ordre fait le rail d'onglets et le pied de page. */
 const THEMES = [
   {
     slug: 'bilan', nav: 'Bilan clinique',
@@ -81,9 +81,9 @@ const THEMES = [
         p: 'Voilà ce que le médecin ouvre. Une page, votre en-tête, et les mesures du bilan rangées section par section. Rien n\'a été remis en forme pour cette image : c\'est le document généré, sur un dossier fictif.',
         preuves: [
           'Votre <strong>en-tête</strong> : cabinet, numéro AM, téléphone, courriel, logo et signature.',
-          '<strong>Tests de force</strong> : gauche, droite, l\'asymétrie calculée, et sa lecture en clair — pas au médecin de faire le pourcentage.',
+          '<strong>Tests de force</strong> : gauche, droite, l\'asymétrie calculée, et sa lecture en clair : pas au médecin de faire le pourcentage.',
           '<strong>Analyse fonctionnelle</strong> : une compensation par ligne, squat bras levés et squat sur une jambe, côté par côté.',
-          '<strong>Tests fonctionnels</strong> : chaque test rappelle son repère de réussite — 80 % du côté sain, seuil de retour au sport, objectif d\'amplitude.',
+          '<strong>Tests fonctionnels</strong> : chaque test rappelle son repère de réussite : 80 % du côté sain, seuil de retour au sport, objectif d\'amplitude.',
           'Les tests <strong>sans particularité</strong> tiennent en une phrase : le médecin voit qu\'ils ont été faits sans les lire un par un.',
           'Et ce qui reste au cabinet y reste : le score interne de l\'analyse fonctionnelle n\'en sort pas, et une case décide si l\'EVA part.'
         ] },
@@ -112,17 +112,18 @@ const THEMES = [
     titre: 'Programme et agenda',
     chapoCarte: 'Une bibliothèque en vidéo, un builder qui se souvient, des modèles et un agenda qui planifie.',
     mots: ['Bibliothèque', 'Builder', 'Modèles', 'Cycles', 'Protocoles'],
-    vignette: { src: 'img/app/builder-1280.webp', alt: 'Construction d\'une séance : blocs, exercices, séries et charges cibles' },
+    vignette: { src: 'img/app/builder-1280.webp', alt: 'Construction d\'une séance : blocs, exercices, séries, charges cibles et paramètres détaillés' },
     h1: 'La séance se construit<br>en deux minutes',
     chapo: 'Un objectif, une méthode, et les séries, répétitions, récupérations et tempos se remplissent seuls. Vous n\'ajustez que ce qui doit l\'être.',
-    heroImg: { src: 'img/app/builder', alt: 'Construction de séance dans Rehab4Perf : bloc avec split squat 3 séries de 12 par côté à 10 kg, rappel de la dernière séance, et bibliothèque d\'exercices en vidéo', legende: 'Le builder. Chaque exercice rappelle ce qu\'il a donné la dernière fois, et la progression est signalée.' },
+    heroImg: { src: 'img/app/builder', alt: 'Construction de séance dans Rehab4Perf : pont fessier sur élevé, 3 séries de 10 par côté à 10 kg avec la consigne du praticien, et à droite le panneau de paramètres ouvert sur les séries, les reps, la durée, la récupération, le côté, le tempo, l\'intensité et la douleur', legende: 'Le builder. La ligne porte l\'essentiel ; le panneau ouvre tout le reste : récupération, tempo, côté, cible d\'intensité, douleur, consigne.' },
     blocs: [
       { type: 'duo', h2: 'Il se souvient de la dernière fois',
         p: 'Un exercice déjà prescrit revient avec ses paramètres, et la ligne du dessous dit ce qu\'il a donné la dernière fois.',
         preuves: [
           '<strong>Six objectifs</strong> : endurance de force, puissance, hypertrophie, force maximale, tendinopathie.',
           'Cibles en <strong>kilos, RPE, RIR, pourcentage du 1RM ou vitesse</strong>, au choix par exercice.',
-          'Une cible en pourcentage du 1RM donne directement le poids à mettre.'
+          'Une cible en pourcentage du 1RM donne directement le poids à mettre.',
+          'La ligne montre l\'essentiel ; <strong>un panneau ouvre tout le reste</strong> : durée, récupération, tempo, côté, douleur, consigne.'
         ], img: null },
       { type: 'points', h2: 'De l\'exercice au plan de plusieurs mois', p: 'La séance n\'est qu\'un étage. Au-dessus, il y a les étapes, les modèles, les cycles et les protocoles.',
         items: [
@@ -133,11 +134,11 @@ const THEMES = [
           { h3: 'Les cycles', p: 'Durée fixe, ou critères cliniques à cocher : la phase suivante démarre quand les jalons sont tenus.' },
           { h3: 'Les protocoles', p: 'Ceux de Rehab4Perf arrivent seuls, s\'adaptent à votre pratique, et reviennent à l\'original d\'un clic.' }
         ] },
-      { type: 'duo', inverse: true, img: { src: 'img/app/agenda', alt: 'Agenda de Rehab4Perf : le mois, les séances planifiées, et la colonne du patient avec son parcours et sa charge', legende: 'L\'agenda et la colonne du patient : son cycle, son protocole, sa charge et ses derniers retours.' }, h2: 'Les routines, et le générateur de tendon',
-        p: 'Tout ne se planifie pas séance par séance. Une routine se coche chaque jour, un plan HSR se déroule par phases.',
+      { type: 'duo', inverse: true, img: { src: 'img/app/agenda', alt: 'Agenda de Rehab4Perf : le mois, les séances planifiées, et la colonne du patient avec son parcours et sa charge', legende: 'L\'agenda et la colonne du patient : son cycle, son protocole, sa charge et ses derniers retours.' }, h2: 'Les routines, et les plans<br>pour les tendinopathies',
+        p: 'Tout ne se planifie pas séance par séance. Une routine se coche chaque jour, un plan de renforcement lourd et lent se déroule par phases.',
         preuves: [
           'L\'athlète coche sa routine quotidienne, vous la suivez sans rien ouvrir.',
-          'Le <strong>générateur HSR</strong> planifie les séances de chaque phase et suit la douleur.',
+          'Le <strong>plan tendinopathie</strong> (renforcement lourd et lent, HSR) planifie les séances de chaque phase et suit la douleur.',
           'Le retour de l\'athlète arrive dans la séance, et vous gardez le dernier mot sur son évaluation.'
         ] }
     ],
@@ -149,11 +150,20 @@ const THEMES = [
     titre: 'Le Suivi',
     chapoCarte: 'Quatre espaces et un corps en trois dimensions : où en est-il, comment va son corps, que fait-il, de quoi est-il capable.',
     mots: ['Corps 3D', 'Zones de douleur', 'Fiche athlète', 'VMA', 'Plan de course'],
-    vignette: { src: 'img/app/suivi-corps-1280.webp', alt: 'Onglet Suivi : le corps 3D du patient et la fiche de la zone douloureuse' },
+    vignette: { src: 'img/app/suivi-clinique-1280.webp', alt: 'Onglet Suivi : le corps 3D du patient et la fiche de la zone douloureuse' },
     h1: 'Son corps, ses chiffres,<br>sur un même écran',
     chapo: 'Un mannequin en trois dimensions porte les zones douloureuses, datées et reliées à leurs tests. Il suit le sexe du patient.',
-    heroImg: { src: 'img/app/suivi-corps', alt: 'Onglet Suivi de Rehab4Perf : le corps 3D du patient avec le genou droit coloré, et la fiche de zone avec la courbe de douleur, le diagnostic et les tests liés', legende: 'La vue d\'ensemble du Suivi. Cliquez une zone du corps : sa fiche, sa courbe de douleur et ses tests s\'ouvrent à droite.' },
+    heroImg: { src: 'img/app/suivi-clinique', alt: 'Onglet Suivi de Rehab4Perf, espace Clinique : le corps en trois dimensions avec le genou droit coloré et daté, et à droite la fiche de zone, sa courbe de douleur de 4 à 1, le diagnostic et les cinq tests liés avec leur symétrie', legende: 'Cliquez une zone du corps : sa fiche, sa courbe de douleur, son diagnostic et ses tests liés s\'ouvrent à droite.' },
     blocs: [
+      { type: 'duo', img: { src: 'img/app/suivi-corps', alt: 'Synthèse du Suivi : six cases renseignées, douleur 1 sur 10, force 86 % de symétrie, fonction 90 %, questionnaire KOOS à 88, ACWR 0,98 en zone favorable et VMA 16,5 km/h, puis le corps et les constantes clés' },
+        h2: 'Six cases, et le dossier<br>entier derrière',
+        p: 'Tout ce qui a été saisi ailleurs se retrouve là, en six chiffres et six courbes. Chaque case s\'ouvre sur la vue qui l\'a produite.',
+        preuves: [
+          'Douleur, force, fonction, questionnaires, charge, performance : <strong>une case chacun</strong>.',
+          'Chaque case porte sa variation depuis le début et sa petite courbe.',
+          'Dessous, le corps en lecture et les <strong>constantes clés</strong> : FC de repos, FC max, VMA, seuils.',
+          'Ce qui manque est écrit en clair, avec où l\'obtenir. Jamais une case vide sans explication.'
+        ] },
       { type: 'points', h2: 'Quatre espaces, quatre questions', p: 'Le Suivi ne range pas par fonctionnalité, il range par question clinique.',
         items: [
           { h3: 'Synthèse', p: 'Où en est-il ? Les cases de douleur, de force et de fonction, et les courbes de tous ses tests.' },
@@ -288,10 +298,52 @@ const THEMES = [
   },
 
   {
+    slug: 'patients', nav: 'Patients',
+    titre: 'Vos patients',
+    chapoCarte: 'Toute votre patientèle en tableau, la fiche de chacun, ce qui attend un geste de votre part, et ce que l\'ensemble raconte.',
+    mots: ['Liste triable', 'Fiche patient', 'À faire', 'Relances', 'Statistiques'],
+    vignette: { src: 'img/app/patients-liste-1280.webp', alt: 'Onglet Patients : la liste en tableau, avec l\'âge, le sport, la dernière activité, le statut et les liaisons' },
+    h1: 'Votre fichier patients<br>n\'est pas une liste morte',
+    chapo: 'Un tableau triable, la fiche de chacun, et surtout une vue de ce qui attend un geste : les accords à recueillir, ceux qu\'il faut relancer, ceux qui ne reviendront plus.',
+    heroImg: { src: 'img/app/patients-liste', alt: 'Onglet Patients de Rehab4Perf : la liste de tous les patients en tableau, avec leur âge, leur sexe, leur sport, leur nombre de bilans, leur dernière activité, leur statut actif ou dormant et leurs liaisons Strava', legende: 'L\'onglet Patients. Une ligne par patient, et chaque colonne se trie : qui est actif, qui ne l\'est plus, qui a relié sa montre.' },
+    blocs: [
+      { type: 'points', h2: 'Quatre vues, du détail à l\'ensemble', p: 'Le même fichier, lu à quatre distances. On y entre par la liste, on en sort avec une action.',
+        items: [
+          { h3: 'Liste', p: 'Tous vos patients en tableau, triables par colonne : âge, sport, dernière activité, statut et liaisons.' },
+          { h3: 'Fiche', p: 'La fiche du patient sélectionné : ses liaisons, ses accords, son e-mail, son téléphone, son médecin prescripteur.' },
+          { h3: 'À faire', p: 'Ce qui attend un geste de votre part, avec le compteur sur l\'onglet. Rien à chercher : c\'est la page qui vous le dit.' },
+          { h3: 'Statistiques', p: 'La vue d\'ensemble du cabinet, avec ses filtres de période. La période ne vaut que pour cette vue.' },
+          { h3: 'Sur un écran étroit', p: 'La liste tient toujours dans la largeur : les colonnes cèdent la place dans l\'ordre, et la fiche les montre.' },
+          { h3: 'Le clic droit', p: 'Sur une ligne : ouvrir sa fiche, son bilan, son programme, son espace, ou copier son lien.' }
+        ] },
+      { type: 'duo', inverse: true, img: { src: 'img/app/patients-afaire', alt: 'Vue « À faire » de l\'onglet Patients : les accords Strava à recueillir avec le lien à renvoyer, les patients à relancer entre 30 et 90 jours sans activité, et les dormants à cocher' },
+        h2: 'Ce qui attend un geste<br>de votre part',
+        p: 'Un fichier patients ne sert à rien s\'il faut le parcourir pour savoir quoi faire. Cette vue inverse la charge : elle liste ce qui est en suspens, et le geste est à côté.',
+        preuves: [
+          '<strong>Les accords à recueillir</strong> : un athlète a relié Strava mais n\'a pas donné son accord, le lien à lui renvoyer est là.',
+          '<strong>Les patients à relancer</strong> : 30 à 90 jours sans rien. Ni perdus, ni suivis.',
+          '<strong>Les dormants</strong> : plus de 90 jours. Cochez-les, supprimez-les en une fois.',
+          'Le chiffre sur l\'onglet compte les accords et les relances : vous savez sans ouvrir.'
+        ] },
+      { type: 'duo', img: { src: 'img/app/patients-stats', alt: 'Vue Statistiques de l\'onglet Patients : patients au total, actifs, dormants et nouveaux du mois, puis la répartition par sexe, par âge et par sport' },
+        h2: 'Ce que votre patientèle raconte',
+        p: 'Combien de patients actifs, combien ne sont pas revenus, quelles régions vous traitez le plus. De quoi piloter une structure, pas seulement une consultation.',
+        preuves: [
+          '<strong>Les dormants</strong> : ceux qu\'on n\'a pas vus depuis 90 jours. L\'indicateur le plus actionnable de la page.',
+          'Répartition par sexe, âge et sport, régions atteintes et diagnostics.',
+          'Sports et diagnostics reconnus par mots-clés : vos collaborateurs écrivent naturellement, le regroupement suit.',
+          'L\'unité comptée est le patient, jamais le bilan : cinq bilans ne font pas cinq patients.',
+          '« Non renseigné » et « non reconnu » sont affichés exprès, pour que vous sachiez ce qui manque.'
+        ] }
+    ],
+    suite: ['cabinet', 'suivi', 'athlete']
+  },
+
+  {
     slug: 'cabinet', nav: 'Cabinet',
     titre: 'Le cabinet',
     chapoCarte: 'Votre façon de travailler, partagée par toute l\'équipe : vos tests, vos modèles, votre bilan, votre en-tête.',
-    mots: ['Vos tests partagés', 'Trois rôles', 'Écran de salle', 'Statistiques'],
+    mots: ['Vos tests partagés', 'Trois rôles', 'Écran de salle', 'Transferts'],
     vignette: { src: 'img/app/partage-1280.webp', alt: 'Menu de partage : l\'espace athlète, un confrère kiné, un préparateur physique' },
     h1: 'Un cabinet, ce n\'est pas<br>une addition de praticiens',
     chapo: 'Vous avez une façon de tester, de prescrire, d\'écrire au médecin. Elle fait la valeur de votre maison. Encore faut-il qu\'elle se transmette, sans réunion et sans classeur.',
@@ -316,15 +368,6 @@ const THEMES = [
           { h3: 'Les places', p: 'Une place payée par le cabinet, ou un abonnement personnel. Un départ ne casse rien, et la dernière personne garde la maison.' },
           { h3: 'Plusieurs cabinets', p: 'Un praticien qui exerce dans deux structures bascule de l\'une à l\'autre, avec le bon en-tête et la bonne bibliothèque.' }
         ] },
-      { type: 'duo', inverse: true, img: { src: 'img/app/statistiques', alt: 'Statistiques du cabinet : patients au total, actifs, dormants, et répartition par sexe, âge et sport' },
-        h2: 'Ce que votre patientèle raconte',
-        p: 'Combien de patients actifs, combien ne sont pas revenus, quelles régions vous traitez le plus. De quoi piloter une structure, pas seulement une consultation.',
-        preuves: [
-          '<strong>Les dormants</strong> : ceux qu\'on n\'a pas vus depuis 90 jours. L\'indicateur le plus actionnable de la page.',
-          'Répartition par sexe, âge et sport, régions atteintes et diagnostics.',
-          'Sports et diagnostics reconnus par mots-clés : vos collaborateurs écrivent naturellement, le regroupement suit.',
-          '« Non renseigné » et « non reconnu » sont affichés exprès, pour que vous sachiez ce qui manque.'
-        ] },
       { type: 'duo', img: { src: 'img/app/ecran-salle', alt: 'Aperçu de l\'écran de salle : deux patients, leurs blocs, leurs séries et leurs charges, sur la télévision du cabinet' },
         h2: 'La salle travaille toute seule',
         p: 'La séance s\'affiche sur la télévision : le patient sait quoi faire, et votre collaborateur n\'a plus à répéter les consignes à trois personnes en même temps.',
@@ -343,23 +386,25 @@ const THEMES = [
           'Chaque lecture du dossier est inscrite au journal, et le partage se révoque.'
         ] }
     ],
-    suite: ['programme', 'compte-rendu', 'athlete']
+    suite: ['patients', 'compte-rendu', 'athlete']
   }
 ];
 
 /* ── « Le produit » : la visite, en images ────────────────────────────────
    Elle ne refait pas l'argumentaire de l'accueil : elle MONTRE. Des écrans
-   qui défilent, puis quatre moments en grand, puis les sept thèmes. */
+   qui défilent, puis quatre moments en grand, puis les huit thèmes. */
 const PRODUIT = {
   titre: 'Le produit en images',
   h1: 'Deux minutes pour voir<br>ce que ça change',
   chapo: 'Les écrans que vous aurez sous les yeux tous les jours. Aucun n\'est redessiné : ce sont des captures de l\'application, sur un dossier fictif.',
   diapos: [
-    { img: 'img/app/suivi-corps', libelle: 'Le corps', alt: 'Onglet Suivi : le corps 3D du patient, sa zone de douleur datée et ses tests liés' },
+    { img: 'img/app/suivi-clinique', libelle: 'Le corps', alt: 'Onglet Suivi : le corps 3D du patient, sa zone de douleur datée et ses tests liés' },
+    { img: 'img/app/suivi-corps', libelle: 'La synthèse', alt: 'Synthèse du Suivi : douleur, force, fonction, questionnaires, charge et performance, chacune avec sa courbe' },
+    { img: 'img/app/patients-liste', libelle: 'Les patients', alt: 'Onglet Patients : la liste en tableau, avec le sport, la dernière activité, le statut et les liaisons' },
     { img: 'img/app/evolution', libelle: 'Les courbes', alt: 'Page Évolution : courbes de douleur et de force bilan après bilan, avec les variations' },
     { img: 'img/app/suivi-charge-an', libelle: 'La charge', alt: 'Suivi de la charge : une année au jour près, ACWR à 1,04 en zone favorable' },
     { img: 'img/app/suivi-sorties-an', libelle: 'La course', alt: 'Vue Sorties : une année de volume sur sept jours glissants et la bande d\'habitude' },
-    { img: 'img/app/builder', libelle: 'La séance', alt: 'Construction de séance : blocs, séries, charges cibles et bibliothèque en vidéo' },
+    { img: 'img/app/builder', libelle: 'La séance', alt: 'Construction de séance : blocs, séries, charges cibles et le panneau de paramètres d\'un exercice ouvert' },
     { img: 'img/app/cr', libelle: 'Le courrier', alt: 'Générateur de compte-rendu : le formulaire et la lettre au médecin' },
     { img: 'img/app/bilan-perso', libelle: 'Votre bilan', alt: 'Mode personnalisation : les blocs se déplacent, se masquent, et vos tests s\'ajoutent' }
   ],
@@ -370,7 +415,7 @@ const PRODUIT = {
     { img: 'img/app/suivi-sorties-an', inverse: true, alt: 'Vue Sorties du Suivi : une année de volume de course, bande d\'habitude et ratios',
       h2: 'La charge cesse d\'être une intuition',
       p: 'Le volume, la part courue vite, l\'habitude autour, et le rapport aigu sur chronique. Un seul levier bouge à la fois, et vous voyez lequel.' },
-    { img: 'img/app/suivi-corps', alt: 'Le corps 3D du Suivi avec la zone du genou et sa fiche',
+    { img: 'img/app/suivi-clinique', alt: 'Le corps 3D du Suivi avec la zone du genou et sa fiche',
       h2: 'Le corps porte le dossier',
       p: 'Onze zones, datées, reliées à leurs tests. Un clic sur une zone ouvre sa fiche, sa courbe de douleur et son diagnostic.' },
     { img: 'img/app/ecran-salle', inverse: true, alt: 'Aperçu de l\'écran de salle : deux patients, leurs blocs et leurs charges sur la télévision',
@@ -382,11 +427,11 @@ const PRODUIT = {
 const PRODUIT_DOC = {
   img: { src: 'img/app/cr-complet', alt: 'Compte-rendu complet généré par Rehab4Perf : en-tête du cabinet, tests de force avec asymétrie, analyse fonctionnelle, tests fonctionnels et examen orthopédique' },
   h2: 'Et au bout, un document',
-  p: 'Tout ce qui précède finit là : une page que le médecin ouvre et comprend. Vos mesures y sont rangées, comparées et lues — c\'est la sortie du dossier, pas un gadget de plus.',
+  p: 'Tout ce qui précède finit là : une page que le médecin ouvre et comprend. Vos mesures y sont rangées, comparées et lues : c\'est la sortie du dossier, pas un gadget de plus.',
   preuves: [
     'Chaque test porte son chiffre, son asymétrie et sa lecture en clair.',
     'Votre en-tête, votre signature, votre tampon : le courrier est le vôtre.',
-    'Aperçu et PDF sont le même document — aucune surprise à l\'ouverture.',
+    'Aperçu et PDF sont le même document, aucune surprise à l\'ouverture.',
     'Ce qui ne doit pas sortir du cabinet ne sort pas.'
   ]
 };
@@ -397,12 +442,12 @@ const ACCUEIL = {
   chapo: 'Bilan clinique, compte-rendu, programme, charge d\'entraînement et espace athlète. Un seul outil, une seule saisie, pensé par un kinésithérapeute.',
   /* Le hero fait défiler quatre écrans réels, avec des boutons pour choisir. */
   diapos: [
-    { img: 'img/app/suivi-corps', libelle: 'Le corps du patient',
+    { img: 'img/app/suivi-clinique', libelle: 'Le corps du patient',
       alt: 'Onglet Suivi : le corps 3D du patient avec le genou droit coloré, sa fiche de zone, la courbe de douleur et les tests liés avec leurs indices de symétrie' },
     { img: 'img/app/charge', libelle: 'La charge',
       alt: 'Bilan de charge : ACWR à 1,05 en zone favorable, charge sur sept jours, monotonie, et courbe des unités arbitraires sur huit semaines' },
     { img: 'img/app/builder', libelle: 'La séance',
-      alt: 'Construction de séance : blocs, exercices, séries et charges cibles, avec le rappel de la dernière séance et la bibliothèque en vidéo' },
+      alt: 'Construction de séance : blocs, exercices, séries et charges cibles, avec le rappel de la dernière séance et le panneau de paramètres ouvert' },
     { img: 'img/app/cr', libelle: 'Le compte-rendu',
       alt: 'Générateur de compte-rendu : le formulaire à gauche, la lettre au médecin à droite avec le tableau des tests de force' }
   ],
@@ -447,9 +492,23 @@ const ACCUEIL = {
     h2: 'Un mode, un tarif',
     chapo: 'Le dossier, lui, passe de l\'un à l\'autre avec l\'accord du patient.',
     /* La bascule : l'annuel se paie 10 mois pour 12 (grille décidée le 2026-10-24).
-       `moisAn` est le prix MENSUEL équivalent quand on paie à l'année, `eco` les
+       `an.prix` est le prix MENSUEL équivalent quand on paie à l'année, `eco` les
        deux mois offerts. Un prix affiché sans lien de paiement actif est une
-       promesse en l'air : `href` doit pointer sur un lien Stripe VIVANT. */
+       promesse en l'air : `mois` / `an` doivent pointer sur un lien Stripe VIVANT.
+
+       ÉTAT AU 2026-11-28 (vérifié en ouvrant les quatre liens) — 49 / 29 font
+       foi, décision du praticien. Les liens en place facturent AUTRE CHOSE :
+         …aEE01  « Clinique »    facture 29,90 €/mois   → à remplacer par 49 €
+         …aEE02  « Performance » facture 19,90 €/mois   → à remplacer par 29 €
+         …aEE00  désactivé       → inutile
+         …aEE03  404             → inutile
+       Quatre liens Stripe sont donc à créer, puis à coller ci-dessous :
+         Clinique    mensuel  49 € / mois
+         Clinique    annuel  490 € / an   (= 41 €/mois affichés)
+         Performance mensuel  29 € / mois
+         Performance annuel  290 € / an   (= 24 €/mois affichés)
+       Tant que `an` vaut null, la bascule Annuel garde le lien MENSUEL : mieux
+       vaut un paiement honnête qu'un bouton qui ne mène nulle part. */
     bascule: { mois: 'Mensuel', an: 'Annuel', remise: '−17 %' },
     offres: [
       { nom: 'Découverte', sous: 'Pour essayer sans engagement',
@@ -458,13 +517,13 @@ const ACCUEIL = {
         cta: { libelle: 'Créer mon compte', style: 'ligne', mois: APP, an: APP } },
       { nom: 'Performance', sous: 'Le mode préparateur physique',
         mois: { prix: '29 €' },
-        an: { prix: '24 €', barre: '29 €', eco: 'Deux mois offerts — 58 € par an' },
+        an: { prix: '24 €', barre: '29 €', eco: 'Deux mois offerts : 58 € par an' },
         items: ['Athlètes illimités', 'Programmes, cycles et protocoles', 'Charge, ACWR et corps 3D', 'Espace athlète et sorties connectées'],
         cta: { libelle: 'Choisir Performance', style: 'ligne',
                mois: 'https://buy.stripe.com/3cI8wOfAxcggc7L3laaEE02', an: null } },
       { nom: 'Clinique', sous: 'Le mode kiné, dossier clinique compris', phare: 'Le plus choisi',
         mois: { prix: '49 €' },
-        an: { prix: '41 €', barre: '49 €', eco: 'Deux mois offerts — 98 € par an' },
+        an: { prix: '41 €', barre: '49 €', eco: 'Deux mois offerts : 98 € par an' },
         items: ['Tout le mode préparateur', 'Bilans cliniques par région', 'Compte-rendu médecin', 'Questionnaires et batteries validées', 'Partage du dossier à un préparateur'],
         cta: { libelle: 'Choisir Clinique', style: 'plein',
                mois: 'https://buy.stripe.com/3cIfZg0FDeoo4Fjg7WaEE01', an: null } }
