@@ -496,19 +496,13 @@ const ACCUEIL = {
        deux mois offerts. Un prix affiché sans lien de paiement actif est une
        promesse en l'air : `mois` / `an` doivent pointer sur un lien Stripe VIVANT.
 
-       ÉTAT AU 2026-11-28 (vérifié en ouvrant les quatre liens) — 49 / 29 font
-       foi, décision du praticien. Les liens en place facturent AUTRE CHOSE :
-         …aEE01  « Clinique »    facture 29,90 €/mois   → à remplacer par 49 €
-         …aEE02  « Performance » facture 19,90 €/mois   → à remplacer par 29 €
-         …aEE00  désactivé       → inutile
-         …aEE03  404             → inutile
-       Quatre liens Stripe sont donc à créer, puis à coller ci-dessous :
-         Clinique    mensuel  49 € / mois
-         Clinique    annuel  490 € / an   (= 41 €/mois affichés)
-         Performance mensuel  29 € / mois
-         Performance annuel  290 € / an   (= 24 €/mois affichés)
-       Tant que `an` vaut null, la bascule Annuel garde le lien MENSUEL : mieux
-       vaut un paiement honnête qu'un bouton qui ne mène nulle part. */
+       Les quatre liens ci-dessous ont été créés en mode RÉEL le 2026-11-29 et
+       ouverts un par un pour lire le montant facturé : 49,00 €/mois, 490,00 €/an
+       (« 40,83 €/mois facturés annuellement »), 29,00 €/mois, 290,00 €/an
+       (« 24,17 €/mois »). Prix hors taxes, code fiscal SaaS (txcd_10103000).
+       Les liens de juin (29,90 € et 19,90 €) ne sont plus référencés ici.
+       Ne jamais modifier un tarif Stripe existant : en créer un neuf et
+       rebasculer les liens, sinon les abonnés en cours changent de prix. */
     bascule: { mois: 'Mensuel', an: 'Annuel', remise: '−17 %' },
     offres: [
       { nom: 'Découverte', sous: 'Pour essayer sans engagement',
@@ -520,13 +514,15 @@ const ACCUEIL = {
         an: { prix: '24 €', barre: '29 €', eco: 'Deux mois offerts : 58 € par an' },
         items: ['Athlètes illimités', 'Programmes, cycles et protocoles', 'Charge, ACWR et corps 3D', 'Espace athlète et sorties connectées'],
         cta: { libelle: 'Choisir Performance', style: 'ligne',
-               mois: 'https://buy.stripe.com/3cI8wOfAxcggc7L3laaEE02', an: null } },
+               mois: 'https://buy.stripe.com/3cI3cufAx944b3Hg7WaEE05',
+               an:   'https://buy.stripe.com/4gM4gyfAx0xy5Jn3laaEE06' } },
       { nom: 'Clinique', sous: 'Le mode kiné, dossier clinique compris', phare: 'Le plus choisi',
         mois: { prix: '49 €' },
         an: { prix: '41 €', barre: '49 €', eco: 'Deux mois offerts : 98 € par an' },
         items: ['Tout le mode préparateur', 'Bilans cliniques par région', 'Compte-rendu médecin', 'Questionnaires et batteries validées', 'Partage du dossier à un préparateur'],
         cta: { libelle: 'Choisir Clinique', style: 'plein',
-               mois: 'https://buy.stripe.com/3cIfZg0FDeoo4Fjg7WaEE01', an: null } }
+               mois: 'https://buy.stripe.com/cNi7sK9c9cgg9ZD08YaEE03',
+               an:   'https://buy.stripe.com/14A7sKewt0xyfjXbRGaEE04' } }
     ],
     /* Rien ici qui ne soit vérifiable : pas de note moyenne, pas de nombre de
        clients, pas de garantie de remboursement — aucune de ces trois choses
