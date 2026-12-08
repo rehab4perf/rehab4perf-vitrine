@@ -503,6 +503,14 @@ const ACCUEIL = {
        Les liens de juin (29,90 € et 19,90 €) ne sont plus référencés ici.
        Ne jamais modifier un tarif Stripe existant : en créer un neuf et
        rebasculer les liens, sinon les abonnés en cours changent de prix. */
+    /* Vente fermée le 2026-12-08 (décision d'Antoine) : `vente: false` remplace
+       les boutons des offres payantes par « Bientôt disponible », sans lien, et
+       retire la mention du paiement. Les liens restent écrits ci-dessous : rouvrir
+       la vente = `vente: true` et relancer le build. Les liens restent ACTIFS chez
+       Stripe tant qu'ils n'y sont pas désactivés. */
+    vente: false,
+    bientot: { libelle: 'Bientôt disponible',
+               note: 'Les abonnements payants ouvrent bientôt. L\'offre Découverte est ouverte dès aujourd\'hui, sans carte bancaire.' },
     bascule: { mois: 'Mensuel', an: 'Annuel', remise: '−17 %' },
     offres: [
       { nom: 'Découverte', sous: 'Pour essayer sans engagement',
@@ -528,7 +536,7 @@ const ACCUEIL = {
        clients, pas de garantie de remboursement — aucune de ces trois choses
        n'existe. Un bandeau de réassurance inventé se retourne au premier litige. */
     rassure: [
-      { icone: 'cadenas', t: 'Paiement sécurisé par Stripe' },
+      { icone: 'cadenas', t: 'Paiement sécurisé par Stripe', siVente: true },
       { icone: 'coche', t: 'Mensuel résiliable à tout moment' },
       { icone: 'bouclier', t: 'Données hébergées en Europe' }
     ],

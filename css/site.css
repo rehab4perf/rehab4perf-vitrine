@@ -368,3 +368,9 @@ h1, h2, h3 { color: var(--blue-dark); letter-spacing: -.022em; line-height: 1.14
 .hero-vue:hover .diapo-choix button.actif::after { animation-play-state: paused; }
 @keyframes diapoDefile { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 560px) { .diapo-choix { gap: 6px; } .diapo-choix button { font-size: 12.5px; padding: 8px 12px; } }
+
+/* Vente fermée : le bouton des offres payantes ne mène nulle part et le dit. */
+.btn-bientot { cursor: default; opacity: .6; box-shadow: none; }
+.btn-bientot:hover { transform: none; border-color: var(--border-strong); color: var(--text); background: var(--surface); }
+.btn-plein.btn-bientot, .btn-plein.btn-bientot:hover { background: var(--blue); color: #fff; }
+.prix-bientot-note { text-align: center; margin: 22px auto 0; max-width: 52ch; font-size: 15px; color: var(--text); }

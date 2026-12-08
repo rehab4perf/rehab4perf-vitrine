@@ -294,10 +294,13 @@ const tarifs = `<section class="sec sur-blanc" id="tarifs"><div class="wrap">
     <div class="prix-nom">${o.nom}</div>
     <div class="prix-sous">${o.sous}</div>
     ${prixBloc(o, 'mois')}${prixBloc(o, 'an')}
-    <a href="${o.cta.mois}" class="btn btn-${o.cta.style}" data-href-mois="${o.cta.mois}"${o.cta.an ? ` data-href-an="${o.cta.an}"` : ''}>${o.cta.libelle}</a>
+    ${!T.vente && /buy\.stripe\.com/.test(o.cta.mois)
+      ? `<span class="btn btn-${o.cta.style} btn-bientot" aria-disabled="true">${T.bientot.libelle}</span>`
+      : `<a href="${o.cta.mois}" class="btn btn-${o.cta.style}" data-href-mois="${o.cta.mois}"${o.cta.an ? ` data-href-an="${o.cta.an}"` : ''}>${o.cta.libelle}</a>`}
     ${preuves(o.items)}
   </div>`).join('')}</div>
-  <ul class="prix-rassure reveal">${T.rassure.map(r => `<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO_RASSURE[r.icone]}</svg>${r.t}</li>`).join('')}</ul>
+  <ul class="prix-rassure reveal">${T.rassure.filter(r => T.vente || !r.siVente).map(r => `<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO_RASSURE[r.icone]}</svg>${r.t}</li>`).join('')}</ul>
+  ${T.vente ? '' : `<p class="prix-bientot-note reveal">${T.bientot.note}</p>`}
   <p class="legende reveal" style="text-align:center;margin-top:18px">${T.note}</p>
 </div></section>`;
 
