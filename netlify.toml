@@ -7,3 +7,34 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# ── rehab4perf.fr renvoie vers rehab4perf.com (2026-12-08) ─────────────────
+# Le .fr est acheté pour protéger le nom, pas pour un second site : servir les
+# mêmes pages sur deux adresses ferait du contenu en double pour les moteurs.
+# Chaque page du .fr renvoie, en 301, vers la même page du .com.
+# `force = true` : sans lui la règle ne s'applique que si aucun fichier ne
+# correspond, et toutes les pages existent.
+# Sans effet tant que rehab4perf.fr n'est pas ajouté en alias du site.
+[[redirects]]
+  from = "https://rehab4perf.fr/*"
+  to = "https://rehab4perf.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://rehab4perf.fr/*"
+  to = "https://rehab4perf.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.rehab4perf.fr/*"
+  to = "https://rehab4perf.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.rehab4perf.fr/*"
+  to = "https://rehab4perf.com/:splat"
+  status = 301
+  force = true
