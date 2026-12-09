@@ -51,10 +51,11 @@ a { color: inherit; text-decoration: none; }
 .brand svg { display: block; flex-shrink: 0; }
 .brand-w { display: inline-flex; align-items: baseline; line-height: 1; white-space: nowrap; }
 .brand-r { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 22px; color: var(--text); letter-spacing: -.01em; }
-.brand-e { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: .44em; vertical-align: super; color: var(--blue); margin: 0 .05em 0 .01em; line-height: 0; }
+/* Le 4, variante H3 du praticien (2026-12-09) : grand, épaissi, posé sur le « p », détouré de la couleur du fond. */
+.brand-e { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: .92em; vertical-align: .25em; color: var(--blue); margin: 0 -.26em 0 .01em; line-height: 0; position: relative; z-index: 2; -webkit-text-stroke: .045em currentColor; text-shadow: .06em 0em 0 #F7F6F3,-.06em 0em 0 #F7F6F3,0em .06em 0 #F7F6F3,0em -.06em 0 #F7F6F3,.05em .05em 0 #F7F6F3,-.05em -.05em 0 #F7F6F3,.05em -.05em 0 #F7F6F3,-.05em .05em 0 #F7F6F3; }
 .brand-p { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 18px; color: var(--text); letter-spacing: -.025em; margin-left: .02em; }
 .pied .brand-r, .pied .brand-p { color: #fff; }
-.pied .brand-e { color: #7FA8D9; }
+.pied .brand-e { color: #7FA8D9; text-shadow: .06em 0em 0 #12283F,-.06em 0em 0 #12283F,0em .06em 0 #12283F,0em -.06em 0 #12283F,.05em .05em 0 #12283F,-.05em -.05em 0 #12283F,.05em -.05em 0 #12283F,-.05em .05em 0 #12283F; }
 
 /* ---------- Boutons ---------- */
 .btn {
